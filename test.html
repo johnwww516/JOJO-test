@@ -1,1 +1,1316 @@
 
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JOJO的奇妙冒險｜歷代主角圖鑑 (Part 1 - Part 9)</title>
+  <style>
+    :root {
+      --bg-dark: #0e0818;
+      --bg-card: #1a102b;
+      --accent-gold: #f7c948;
+      --accent-pink: #ff2a85;
+      --accent-cyan: #00e5ff;
+      --accent-purple: #9d4edd;
+      --text-main: #f5f3ff;
+      --text-muted: #c4b5fd;
+      --border-glow: rgba(247, 201, 72, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      background-color: var(--bg-dark);
+      background-image:
+        radial-gradient(circle at 15% 20%, rgba(255, 42, 133, 0.14), transparent 35%),
+        radial-gradient(circle at 85% 75%, rgba(0, 229, 255, 0.12), transparent 35%),
+        repeating-linear-gradient(
+          -45deg,
+          rgba(255, 255, 255, 0.015) 0px,
+          rgba(255, 255, 255, 0.015) 2px,
+          transparent 2px,
+          transparent 14px
+        );
+      color: var(--text-main);
+      line-height: 1.65;
+      min-height: 100vh;
+    }
+
+    body.modal-open {
+      overflow: hidden;
+    }
+
+    /* Header */
+    header {
+      text-align: center;
+      padding: 3rem 1.5rem 2rem;
+      border-bottom: 3px solid var(--accent-gold);
+      background: linear-gradient(180deg, rgba(44, 15, 74, 0.92) 0%, rgba(14, 8, 24, 0.96) 100%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .menacing {
+      position: absolute;
+      font-weight: 900;
+      color: rgba(255, 42, 133, 0.18);
+      font-size: 3.5rem;
+      user-select: none;
+      pointer-events: none;
+      letter-spacing: 0.2rem;
+    }
+    .menacing.left { top: 12px; left: 5%; transform: rotate(-12deg); }
+    .menacing.right { bottom: 10px; right: 5%; transform: rotate(10deg); }
+
+    .star-badge {
+      display: inline-block;
+      color: var(--accent-gold);
+      font-size: 1.15rem;
+      letter-spacing: 0.3rem;
+      margin-bottom: 0.5rem;
+    }
+
+    header h1 {
+      font-size: clamp(1.9rem, 4vw, 3rem);
+      font-weight: 900;
+      letter-spacing: 2px;
+      text-shadow: 3px 3px 0px var(--accent-pink), 6px 6px 0px rgba(0, 0, 0, 0.6);
+      margin-bottom: 0.7rem;
+    }
+
+    header p {
+      color: var(--text-muted);
+      max-width: 720px;
+      margin: 0 auto;
+      font-size: 1rem;
+    }
+
+    /* Controls / Filter Bar */
+    .controls {
+      max-width: 1240px;
+      margin: 2rem auto 1rem;
+      padding: 0 1.2rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+
+    .filter-btn {
+      background: var(--bg-card);
+      color: var(--text-main);
+      border: 2px solid var(--accent-purple);
+      padding: 0.5rem 1.1rem;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.92rem;
+      transition: all 0.2s ease;
+    }
+
+    .filter-btn:hover,
+    .filter-btn.active {
+      background: var(--accent-pink);
+      border-color: var(--accent-gold);
+      color: #fff;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(255, 42, 133, 0.4);
+    }
+
+    .search-box {
+      padding: 0.55rem 1rem;
+      border-radius: 6px;
+      border: 2px solid var(--accent-purple);
+      background: var(--bg-card);
+      color: var(--text-main);
+      font-size: 0.95rem;
+      min-width: 240px;
+      outline: none;
+    }
+    .search-box:focus {
+      border-color: var(--accent-cyan);
+    }
+
+    /* Cards Grid */
+    .grid {
+      max-width: 1240px;
+      margin: 1.5rem auto 4rem;
+      padding: 0 1.2rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 1.8rem;
+    }
+
+    .card {
+      background: linear-gradient(145deg, #1f1235 0%, #140b24 100%);
+      border: 2px solid rgba(157, 78, 221, 0.45);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+      position: relative;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      border-color: var(--accent-gold);
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.65), 0 0 20px var(--border-glow);
+    }
+
+    .part-ribbon {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      z-index: 3;
+      background: var(--accent-gold);
+      color: #140b24;
+      font-weight: 900;
+      font-size: 0.85rem;
+      padding: 0.3rem 0.75rem;
+      border-radius: 4px;
+      box-shadow: 3px 3px 0 var(--accent-pink);
+    }
+
+    .universe-tag {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      z-index: 3;
+      background: rgba(14, 8, 24, 0.85);
+      border: 1px solid var(--accent-cyan);
+      color: var(--accent-cyan);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.25rem 0.6rem;
+      border-radius: 4px;
+    }
+
+    .img-wrapper {
+      position: relative;
+      width: 100%;
+      height: 360px;
+      background: #0b0614;
+      overflow: hidden;
+      border-bottom: 2px solid var(--accent-gold);
+    }
+
+    .img-wrapper img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+      transition: transform 0.35s ease;
+    }
+
+    .card:hover .img-wrapper img {
+      transform: scale(1.06);
+    }
+
+    .img-fallback {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      text-align: center;
+      background: radial-gradient(circle, #2a164b 0%, #110820 100%);
+      color: var(--text-muted);
+    }
+
+    .img-fallback strong {
+      color: var(--accent-gold);
+      font-size: 1.2rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .upload-btn {
+      position: absolute;
+      bottom: 10px;
+      right: 10px;
+      z-index: 4;
+      background: rgba(14, 8, 24, 0.88);
+      color: #fff;
+      border: 1px solid var(--accent-gold);
+      padding: 0.35rem 0.7rem;
+      font-size: 0.78rem;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .upload-btn:hover {
+      background: var(--accent-pink);
+    }
+
+    .card-summary {
+      padding: 1.2rem 1.3rem 1.35rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      flex: 1;
+    }
+
+    .card-summary .sub-title {
+      font-size: 0.82rem;
+      color: var(--accent-cyan);
+      font-weight: 700;
+    }
+
+    .card-summary h2 {
+      font-size: 1.4rem;
+      font-weight: 900;
+      color: var(--accent-gold);
+      line-height: 1.3;
+    }
+
+    .stand-mini {
+      font-size: 0.88rem;
+      color: #e9e4f5;
+      margin-top: 0.2rem;
+    }
+
+    .stand-mini span {
+      color: var(--accent-pink);
+      font-weight: 700;
+    }
+
+    .click-hint {
+      margin-top: auto;
+      padding-top: 0.75rem;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--accent-cyan);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-top: 1px dashed rgba(196, 181, 253, 0.25);
+    }
+
+    .card:hover .click-hint {
+      color: var(--accent-gold);
+    }
+
+    /* Modal Styles */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(8, 4, 16, 0.86);
+      backdrop-filter: blur(6px);
+      z-index: 1000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+      animation: fadeIn 0.2s ease-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .modal-box {
+      background: linear-gradient(155deg, #22133d 0%, #130a22 100%);
+      border: 2px solid var(--accent-gold);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.85), 0 0 30px rgba(255, 42, 133, 0.25);
+      border-radius: 16px;
+      max-width: 1040px;
+      width: 100%;
+      max-height: 92vh;
+      overflow-y: auto;
+      position: relative;
+      display: grid;
+      grid-template-columns: 350px 1fr;
+      animation: popUp 0.25s ease-out;
+    }
+
+    @keyframes popUp {
+      from { transform: scale(0.94) translateY(12px); opacity: 0; }
+      to { transform: scale(1) translateY(0); opacity: 1; }
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      z-index: 10;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 2px solid var(--accent-gold);
+      background: rgba(14, 8, 24, 0.9);
+      color: #fff;
+      font-size: 1.2rem;
+      font-weight: 900;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s;
+    }
+
+    .modal-close:hover {
+      background: var(--accent-pink);
+      transform: rotate(90deg);
+    }
+
+    .modal-left {
+      background: #0d0618;
+      border-right: 2px solid var(--accent-gold);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .modal-portrait {
+      width: 100%;
+      height: 390px;
+      background: #080410;
+      border-bottom: 2px solid rgba(247, 201, 72, 0.5);
+      overflow: hidden;
+      display: flex;
+    }
+
+    .modal-portrait img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+    }
+
+    /* Stand Hexagon Radar Section */
+    .radar-section {
+      padding: 1rem 1rem 1.25rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.55rem;
+      background: radial-gradient(circle at center, rgba(157, 78, 221, 0.14) 0%, transparent 75%);
+      flex: 1;
+    }
+
+    .radar-title {
+      font-size: 0.92rem;
+      font-weight: 900;
+      color: var(--accent-cyan);
+      letter-spacing: 0.5px;
+      text-align: center;
+    }
+
+    .form-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.35rem;
+    }
+
+    .form-tab {
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-muted);
+      border: 1px solid rgba(157, 78, 221, 0.5);
+      border-radius: 4px;
+      padding: 0.2rem 0.55rem;
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.18s;
+    }
+
+    .form-tab.active,
+    .form-tab:hover {
+      background: var(--accent-pink);
+      border-color: var(--accent-gold);
+      color: #fff;
+    }
+
+    .radar-svg-wrap {
+      width: 100%;
+      max-width: 295px;
+    }
+
+    .radar-svg-wrap svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .radar-note {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      text-align: center;
+      line-height: 1.4;
+    }
+
+    .modal-right {
+      padding: 1.8rem 2rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.95rem;
+    }
+
+    .modal-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      padding-right: 2.5rem;
+    }
+
+    .badge-part {
+      background: var(--accent-gold);
+      color: #140b24;
+      font-weight: 900;
+      font-size: 0.85rem;
+      padding: 0.25rem 0.7rem;
+      border-radius: 4px;
+    }
+
+    .badge-universe {
+      background: rgba(0, 229, 255, 0.14);
+      border: 1px solid var(--accent-cyan);
+      color: var(--accent-cyan);
+      font-weight: 700;
+      font-size: 0.82rem;
+      padding: 0.25rem 0.7rem;
+      border-radius: 4px;
+    }
+
+    .modal-title h2 {
+      font-size: 1.9rem;
+      font-weight: 900;
+      color: var(--accent-gold);
+      text-shadow: 2px 2px 0 var(--accent-pink);
+      line-height: 1.2;
+    }
+
+    .modal-title .en-name {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      font-weight: 600;
+      margin-top: 0.2rem;
+    }
+
+    .quote {
+      font-style: italic;
+      font-size: 0.94rem;
+      color: #ffd6e7;
+      border-left: 4px solid var(--accent-pink);
+      padding: 0.4rem 0.85rem;
+      background: rgba(255, 42, 133, 0.1);
+      border-radius: 0 6px 6px 0;
+    }
+
+    .info-block h3 {
+      font-size: 0.98rem;
+      color: var(--accent-pink);
+      margin-bottom: 0.25rem;
+      letter-spacing: 0.5px;
+    }
+
+    .info-block p {
+      font-size: 0.92rem;
+      color: #ede9fe;
+    }
+
+    /* Growth Arc Timeline (簡約版) */
+    .growth-box {
+      background: rgba(247, 201, 72, 0.06);
+      border: 1px solid rgba(247, 201, 72, 0.35);
+      border-radius: 10px;
+      padding: 0.85rem 1rem;
+    }
+
+    .growth-box h3 {
+      color: var(--accent-gold);
+      font-size: 0.96rem;
+      margin-bottom: 0.65rem;
+    }
+
+    .growth-steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.7rem;
+      position: relative;
+    }
+
+    .growth-step {
+      background: rgba(14, 8, 24, 0.65);
+      border: 1px solid rgba(157, 78, 221, 0.4);
+      border-radius: 8px;
+      padding: 0.6rem 0.7rem;
+      position: relative;
+    }
+
+    .growth-step .step-num {
+      display: inline-block;
+      background: var(--accent-pink);
+      color: #fff;
+      font-size: 0.7rem;
+      font-weight: 900;
+      padding: 0.1rem 0.45rem;
+      border-radius: 4px;
+      margin-bottom: 0.25rem;
+    }
+
+    .growth-step .step-title {
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: var(--accent-gold);
+      margin-bottom: 0.2rem;
+      line-height: 1.3;
+    }
+
+    .growth-step .step-desc {
+      font-size: 0.8rem;
+      color: #dfd8f7;
+      line-height: 1.45;
+    }
+
+    .stand-box {
+      background: rgba(0, 229, 255, 0.08);
+      border: 1px solid rgba(0, 229, 255, 0.4);
+      border-radius: 10px;
+      padding: 0.9rem 1.05rem;
+    }
+
+    .stand-box h3 {
+      color: var(--accent-cyan);
+      font-size: 0.94rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .stand-name {
+      font-weight: 900;
+      color: var(--accent-gold);
+      font-size: 1.08rem;
+      margin-bottom: 0.3rem;
+      display: block;
+    }
+
+    .stand-box p {
+      font-size: 0.91rem;
+      color: #e0f9ff;
+    }
+
+    .modal-nav {
+      margin-top: auto;
+      padding-top: 0.85rem;
+      border-top: 1px solid rgba(157, 78, 221, 0.35);
+      display: flex;
+      justify-content: space-between;
+      gap: 0.8rem;
+    }
+
+    .nav-btn {
+      background: var(--bg-card);
+      color: var(--text-main);
+      border: 1.5px solid var(--accent-purple);
+      padding: 0.5rem 1rem;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.88rem;
+      transition: all 0.2s;
+    }
+
+    .nav-btn:hover:not(:disabled) {
+      background: var(--accent-pink);
+      border-color: var(--accent-gold);
+    }
+
+    .nav-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    footer {
+      text-align: center;
+      padding: 1.8rem 1rem;
+      border-top: 1px solid rgba(157, 78, 221, 0.35);
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      background: #0a0512;
+    }
+
+    .empty-msg {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 3rem;
+      color: var(--text-muted);
+      font-size: 1.1rem;
+    }
+
+    @media (max-width: 880px) {
+      .modal-box {
+        grid-template-columns: 1fr;
+      }
+      .modal-left {
+        border-right: none;
+        border-bottom: 2px solid var(--accent-gold);
+      }
+      .modal-portrait {
+        height: 320px;
+      }
+      .modal-right {
+        padding: 1.4rem;
+      }
+      .growth-steps {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="menacing left">ゴゴゴゴ</div>
+    <div class="menacing right">ドドドド</div>
+    <div class="star-badge">★ JOESTAR BLOODLINE ★</div>
+    <h1>JOJO 的奇妙冒險：歷代主角全覽</h1>
+    <p>點擊任一代主角卡片，即可查看他的個性、簡約成長線、戰鬥能力與替身六圍數值圖</p>
+  </header>
+
+  <section class="controls">
+    <div class="filter-group">
+      <button class="filter-btn active" data-filter="all">全部主角 (1~9)</button>
+      <button class="filter-btn" data-filter="original">原世界線 (Part 1~6)</button>
+      <button class="filter-btn" data-filter="sbr">新世界線 (Part 7~9)</button>
+    </div>
+    <input type="text" id="searchInput" class="search-box" placeholder="搜尋主角姓名、替身或能力..." />
+  </section>
+
+  <main class="grid" id="jojoGrid"></main>
+
+  <!-- 角色詳細資訊彈窗 -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal-box" id="modalBox">
+      <button class="modal-close" id="modalClose" title="關閉 (ESC)">✕</button>
+      <div class="modal-left" id="modalLeft"></div>
+      <div class="modal-right" id="modalRight"></div>
+    </div>
+  </div>
+
+  <footer>
+    JOJO's Bizarre Adventure 歷代主角互動圖鑑 ｜ 六圍圖依序為「破壞力・速度・射程距離・持續力・精密度・成長性」（無資料或未公開則標示為未知）
+  </footer>
+
+  <script>
+    const jojoData = [
+      {
+        part: 1,
+        partName: "第 1 部《幻影血脈》",
+        universe: "original",
+        universeLabel: "原世界線",
+        name: "喬納森·喬斯達",
+        enName: "Jonathan Joestar",
+        img: "images/jojo1.jpg",
+        uploadHint: "對應您上傳的第 9 張圖",
+        quote: "「這就是我最後的波紋！收下吧！」",
+        personality: "極度正直、善良且富有同情心的英國貴族紳士，是喬斯達家族「黃金精神」的起點。對親友忠誠、面對宿敵迪奧依然保持騎士道精神與高尚品格。",
+        growth: [
+          { title: "貴族少年與變故", desc: "與迪奧共處並歷經家破人亡，磨練出不屈的意志。" },
+          { title: "拜師習得波紋", desc: "向齊貝林男爵學習呼吸法，繼承師父託付的生命能量與勇氣。" },
+          { title: "船上終戰與傳承", desc: "在燃燒郵輪中緊抱迪奧同歸於盡，將希望血脈延續至後代。" }
+        ],
+        ability: "天生擁有驚人的體魄與紳士拳擊底子；後經齊貝林男爵傳授掌握「波紋氣功」，透過特殊呼吸產生與太陽同質的生命能量，能治療傷勢並對吸血鬼、屍生人造成毀滅性打擊。",
+        standName: "無正式替身（第 1 部為波紋篇）",
+        standDesc: "第 1 部故事尚未出現替身設定；但第 3 部 DIO 奪取其肉體後，該肉體曾殘留類似「紫色隱者」的念寫型替身能力（設定上被視為喬納森血脈遺留的念寫能力）。",
+        standForms: [
+          {
+            label: "無替身",
+            stats: ["未知", "未知", "未知", "未知", "未知", "未知"],
+            note: "第 1 部尚未引入替身概念，故能力六圍為「未知」。"
+          }
+        ]
+      },
+      {
+        part: 2,
+        partName: "第 2 部《戰鬥潮流》",
+        universe: "original",
+        universeLabel: "原世界線",
+        name: "喬瑟夫·喬斯達",
+        enName: "Joseph Joestar",
+        img: "images/jojo2.jpg",
+        uploadHint: "對應您上傳的第 8 張圖",
+        quote: "「你的下一句話是……！」",
+        personality: "聰明狡猾、幽默愛開玩笑、不按牌理出牌，表面看似輕浮卻極為重情義且勇敢。擅長心理戰、臨場欺敵與戰術性撤退，是歷代最富智謀的主角之一。",
+        growth: [
+          { title: "街頭機智浪子", desc: "天生擁有波紋天賦，憑藉預測台詞與小聰明化解初期危機。" },
+          { title: "修煉與摯友之死", desc: "於威尼斯接受嚴苛訓練，在西撒犧牲後背負起打倒柱之男的使命。" },
+          { title: "放逐究極生物", desc: "以奇策與火山爆發擊敗究極卡茲，晚年覺醒念寫替身「紫色隱者」。" }
+        ],
+        ability: "天生具備極高的「波紋氣功」天賦並經過嚴格修煉，擅長將波紋結合日常道具（如克拉克球、毛線、酒瓶蓋等）出奇制勝，並擁有超凡的觀察力與戰局預判能力。",
+        standName: "紫色隱者 (Hermit Purple)（第 3 部覺醒）",
+        standDesc: "從手臂伸出的紫色荊棘狀藤蔓替身。擅長「念寫」情報（透過相機、電視或沙地顯示遠方影像與線索），也能用來盪躍移動、束縛對手，並可做為導線傳導波紋氣功。",
+        standForms: [
+          {
+            label: "紫色隱者",
+            stats: ["D", "C", "D", "A", "D", "E"],
+            note: "官方數值（第 3 部覺醒）：偏向情報偵察與輔助手腕型。"
+          }
+        ]
+      },
+      {
+        part: 3,
+        partName: "第 3 部《星塵遠征軍》",
+        universe: "original",
+        universeLabel: "原世界線",
+        name: "空條承太郎",
+        enName: "Jotaro Kujo",
+        img: "images/jojo3.jpg",
+        uploadHint: "對應您上傳的第 7 張圖",
+        quote: "「真是夠了（やれやれだぜ）。」",
+        personality: "外表冷酷寡言、看似不良少年，實則內心溫柔、極具正義感與責任心。在任何絕境下都能保持絕對冷靜，以強大的壓迫感與膽識鎮住敵人。",
+        growth: [
+          { title: "自我囚禁的少年", desc: "因不明「惡靈」覺醒而將自己關進牢房，起初排斥這股力量。" },
+          { title: "50 日埃及遠征", desc: "為拯救母親荷莉與夥伴並肩作戰，將力量精密度與膽識推向極限。" },
+          { title: "覺醒「世界」", desc: "在與 DIO 死鬥中領悟時間暫停，成為後續數代人心目中的最強支柱。" }
+        ],
+        ability: "極致的抗壓性與心理博弈能力（曾以撲克牌心理戰逼潰賭徒達比），兼具過人的近身格鬥反應與戰術判斷力。",
+        standName: "白金之星 (Star Platinum)",
+        standDesc: "近距離力量型替身，擁有頂級的力量、速度、視覺與「極致精密度」（可徒手接住子彈、進行顯微級繪畫）。招牌連打「歐拉歐拉歐拉」，最終決戰覺醒「白金之星·世界」，能暫停時間數秒。",
+        standForms: [
+          {
+            label: "第 3 部全盛期",
+            stats: ["A", "A", "C", "A", "A", "A"],
+            note: "經典全盛數值：除射程外幾乎全項頂點，覺醒暫停時間後更為無解。"
+          }
+        ]
+      },
+      {
+        part: 4,
+        partName: "第 4 部《不滅鑽石》",
+        universe: "original",
+        universeLabel: "原世界線",
+        name: "東方仗助",
+        enName: "Josuke Higashikata",
+        img: "images/jojo4.jpg",
+        uploadHint: "對應您上傳的第 6 張圖",
+        quote: "「這真是太『爽（グレート）』了！」",
+        personality: "平時溫和開朗、幽默親切，非常愛護家人、朋友與杜王町的居民。但有個絕對不能觸碰的逆鱗——只要有人敢嘲笑他的飛機頭，就會瞬間暴走。",
+        growth: [
+          { title: "守護日常的高中生", desc: "承繼無名恩人的髮型與精神，以溫柔性格在杜王町過著青春生活。" },
+          { title: "面對罪惡的覺悟", desc: "外祖父殉職後決心負起守護小鎮的責任，並將修復能力運用得爐火純青。" },
+          { title: "不滅的黃金精神", desc: "與小鎮夥伴齊心揭發並擊敗潛伏的吉良吉影，證明善意與勇氣能擊碎災厄。" }
+        ],
+        ability: "心思細膩、腦筋轉得快，擅長運用生活常識與物質特性結合替身能力進行反殺，在團隊中既是強大戰力也是可靠的後勤支柱。",
+        standName: "瘋狂鑽石 (Crazy Diamond)",
+        standDesc: "近距離力量型替身，破壞力與速度極高（連打聲為「嘟啦啦啦」）。核心能力為「修復」，能將損壞的物體或受傷生物瞬間恢復原狀，甚至拆解物質再變形重組；但無法治癒自己，也無法令死者復生。",
+        standForms: [
+          {
+            label: "瘋狂鑽石",
+            stats: ["A", "A", "D", "B", "B", "C"],
+            note: "近戰破壞力與速度皆為頂級 A 級，兼具極佳的修復支援實用性。"
+          }
+        ]
+      },
+      {
+        part: 5,
+        partName: "第 5 部《黃金之風》",
+        universe: "original",
+        universeLabel: "原世界線",
+        name: "喬魯諾·喬巴拿",
+        enName: "Giorno Giovanna",
+        img: "images/jojo5.jpg",
+        uploadHint: "對應您上傳的第 5 張圖",
+        quote: "「我喬魯諾·喬巴拿，有一個夢想！」",
+        personality: "舉止沉穩禮貌、心思縝密，同時擁有堅定不移的野心與鐵血決斷力。兼具喬斯達家的「黃金精神」與父親 DIO 的冷酷果決，為實現夢想不惜冒任何風險。",
+        growth: [
+          { title: "懷抱夢想的少年", desc: "受無名黑幫恩人影響，立志成為「流氓巨星」以杜絕毒害孩童。" },
+          { title: "熱情小隊的歷練", desc: "與布加拉提等人歷經血戰，從賦予生命進階至「製造器官」療傷與鼓舞士氣。" },
+          { title: "鎮魂曲登峰造極", desc: "接過夥伴遺志並以「箭」進化為黃金體驗鎮魂曲，打破命運奪得組織控制權。" }
+        ],
+        ability: "擅長運用生物知識與環境細節制定奇策，意志力極強，能在重傷狀態下冷靜完成精密操作。",
+        standName: "黃金體驗 (Gold Experience) ➔ 黃金體驗鎮魂曲 (GER)",
+        standDesc: "能賦予無機物「生命」，化為動植物（受攻擊者會陷入意識暴走，傷害創造出的生物會反彈給攻擊者，亦可製造人體器官治療隊友）。尾聲進化為「黃金體驗鎮魂曲」，能將一切攻擊與對手意志「歸零」。",
+        standForms: [
+          {
+            label: "黃金體驗",
+            stats: ["C", "A", "C", "D", "C", "A"],
+            note: "基礎型態：成長性為 A，射程於《JOJOVELLER》及動畫版修正為 C（初版為 E）。"
+          },
+          {
+            label: "鎮魂曲 (GER)",
+            stats: ["未知", "未知", "未知", "未知", "未知", "未知"],
+            note: "官方表記為「無／無法測定 (∅)」，能力已超越常規六圍衡量基準，視為未知。"
+          }
+        ]
+      },
+      {
+        part: 6,
+        partName: "第 6 部《石之海》",
+        universe: "original",
+        universeLabel: "原世界線",
+        name: "空條徐倫",
+        enName: "Jolyne Cujoh",
+        img: "images/jojo6.jpg",
+        uploadHint: "對應您上傳的第 4 張圖",
+        quote: "「總有一天，我要從這片『石之海』獲得自由！」",
+        personality: "最初帶點叛逆與迷茫，經歷冤獄與生死考驗後蛻變為極度堅韌、勇敢果決且充滿領袖魅力的女性。為了守護父親與同伴，能展現毫不退縮的覺悟。",
+        growth: [
+          { title: "叛逆冤獄少女", desc: "被設計關入水族館監獄，與父親承太郎關係疏離，替身僅能伸出微弱細線。" },
+          { title: "接過父親的信念", desc: "看見承太郎為救自己陷入瀕死，覺醒救回父親與粉碎陰謀的鋼鐵決意。" },
+          { title: "化作希望之線", desc: "精通極限戰術（如莫比烏斯環），在天堂加速的絕境中犧牲自己為安波里歐開路。" }
+        ],
+        ability: "在極端監獄環境中鍛鍊出的強大求生技巧、格鬥能力與空間應變力，善用線體特性化解看似必死的危機。",
+        standName: "石之自由 (Stone Free)",
+        standDesc: "能將徐倫的身體分解並「線化」，線體可延伸用於遠距離竊聽、縫合傷口、佈下陷阱或編織成莫比烏斯環防禦反轉攻擊；當線體凝聚成人形時，亦具備優秀的近戰破壞力。",
+        standForms: [
+          {
+            label: "石之自由",
+            stats: ["A", "B", "C", "A", "C", "A"],
+            note: "線體聚合時擁有 A 級破壞力，持續力與成長性極高。"
+          }
+        ]
+      },
+      {
+        part: 7,
+        partName: "第 7 部《飆馬野郎》",
+        universe: "sbr",
+        universeLabel: "新世界線",
+        name: "喬尼·喬斯達",
+        enName: "Johnny Joestar",
+        img: "images/jojo7.jpg",
+        uploadHint: "對應您上傳的第 1 張圖",
+        quote: "「我只是想從『負』回到『零』而已……」",
+        personality: "原為天才騎師，因槍擊導致半身不遂而一度變得陰鬱自卑，但內心深處燃燒著「漆黑意志」般的求勝渴望。在與傑洛同行的賽程中逐漸找回自我與尊嚴。",
+        growth: [
+          { title: "跌落神壇的騎師", desc: "因傲慢遭槍擊下半身癱瘓，從渴望「站起來」的執念踏上 SBR 大賽。" },
+          { title: "黃金長方形與爪彈", desc: "向傑洛學習「迴轉」，經歷遺體爭奪戰，使替身「牙」隨心境逐步進化。" },
+          { title: "跨越次元的重生", desc: "在傑洛犧牲後領悟騎兵「無限迴轉」覺醒 ACT 4，戰勝宿敵並真正重新站起。" }
+        ],
+        ability: "精湛的騎馬技術，並跟隨傑洛·齊貝林習得從「黃金長方形」比例中汲取能量的「迴轉（Spin）」技術。",
+        standName: "牙 (Tusk) ACT 1 ～ ACT 4",
+        standDesc: "隨使用者成長而進化的替身：ACT 1 發射迴轉指甲子彈；ACT 2 發射可追蹤敵人的「爪彈」彈孔；ACT 3 可透過彈孔空間轉移身體；ACT 4 結合騎馬產生「無限迴轉」，能貫穿平行世界與次元壁障，使目標永遠陷入無限旋轉。",
+        standForms: [
+          {
+            label: "ACT 1",
+            stats: ["E", "E", "E", "B", "E", "A"],
+            note: "初始階段：僅能讓指甲高速旋轉發射，各項基礎數值較低。"
+          },
+          {
+            label: "ACT 2",
+            stats: ["D", "D", "D", "C", "C", "A"],
+            note: "習得黃金長方形：彈孔可追蹤移動，威力與射程提升。"
+          },
+          {
+            label: "ACT 3",
+            stats: ["D", "D", "D", "D", "C", "A"],
+            note: "領悟空間轉移：射擊自身將身體或手臂藏入彈孔進行奇襲。"
+          },
+          {
+            label: "ACT 4",
+            stats: ["A", "B", "C", "A", "B", "E"],
+            note: "最終進化：結合騎馬無限迴轉，破壞力躍升至 A 並可貫穿次元。"
+          }
+        ]
+      },
+      {
+        part: 8,
+        partName: "第 8 部《JoJolion》",
+        universe: "sbr",
+        universeLabel: "新世界線",
+        name: "東方定助",
+        enName: "Josuke Higashikata",
+        img: "images/jojo8.jpg",
+        uploadHint: "對應您上傳的第 3 張圖",
+        quote: "「我是誰？這個問題……由我自己來找到答案。」",
+        personality: "由兩人融合誕生而失去記憶，初期帶著純真與許多奇特的生活習慣（如喜歡肉眼測量距離），但面對敵人時極度冷靜、果斷且毫不手軟，極為重視康穗與東方家。",
+        growth: [
+          { title: "無名的破土者", desc: "於壁之眼失去記憶甦醒，在康穗陪伴與東方家收留中追查「洛卡卡卡」之謎。" },
+          { title: "接納融合的身世", desc: "發現自己源自吉良吉影與空條仗世文，放下過去的影子確立「東方定助」的自我。" },
+          { title: "超越災厄的泡沫", desc: "為拯救荷莉並保護東方家，突破存在本質覺醒「Go Beyond」擊破「Wonder of U」。" }
+        ],
+        ability: "結合了兩人特質的優異體能與近身搏擊技術，並具備極度精準的距離測量感與推理分析能力。",
+        standName: "軟又濕 (Soft & Wet) / Go Beyond",
+        standDesc: "能釋放帶有星形印記的「肥皂泡」，觸碰目標後能「奪走」該物體的某項性質或物質（如摩擦力、視力、聲音、水分等）。後期覺醒「Go Beyond」，可射出不存在於此世、由無限細微旋轉構成的「超越之泡」，無視災厄與因果法則直擊目標。",
+        standForms: [
+          {
+            label: "軟又濕",
+            stats: ["C", "B", "D", "B", "C", "A"],
+            note: "《JOJOVELLER》官方數值：近戰均衡，極具戰術靈活性的「奪走」能力。"
+          },
+          {
+            label: "Go Beyond",
+            stats: ["未知", "未知", "未知", "未知", "未知", "未知"],
+            note: "故事後期覺醒的超越型態，官方未單獨公布六圍表，故標註為「未知」。"
+          }
+        ]
+      },
+      {
+        part: 9,
+        partName: "第 9 部《The JOJOLands》",
+        universe: "sbr",
+        universeLabel: "新世界線",
+        name: "喬迪奧·喬斯達",
+        enName: "Jodio Joestar",
+        img: "images/jojo9.jpg",
+        uploadHint: "對應您上傳的第 2 張圖",
+        quote: "「這是一個少年，在亞熱帶島嶼成為大富翁的故事。」",
+        personality: "15 歲的夏威夷少年，被診斷具有反社會人格傾向，性格冷靜務實、極具野心，深信世間存在財富運作的「機制」。對外人冷漠，卻非常照顧母親與哥哥德拉戈納。",
+        growth: [
+          { title: "街頭機制的信徒", desc: "以 15 歲之姿活躍於夏威夷灰色地帶，靠觀察人際與利益「機制」謀生。" },
+          { title: "熔岩與跨國衝突", desc: "竊取岸邊露伴的鑽石與「熔岩」後，與團隊捲入豪勒企業的龐大資金爭奪戰。" },
+          { title: "持續進化中（連載中）", desc: "在強敵環伺的危機下保護家人並探索財富流向的本質，故事仍在持續推進。" }
+        ],
+        ability: "熟悉街頭違法交易、潛行竊盜與團隊配合，擅長觀察人際與金流背後的「機制」來謀劃行動。",
+        standName: "十一月雨 (November Rain)",
+        standDesc: "擁有四條細長腿部的非典型人形替身，能在自身周圍一定範圍（直徑約 3 公尺、高約 4 公尺）內降下「局部暴雨」，並自由操控雨滴的重量與重力——既能像巨錘般瞬間壓碎車輛或敵人，也能精準避開同伴只打擊特定目標。",
+        standForms: [
+          {
+            label: "十一月雨",
+            stats: ["未知", "未知", "未知", "未知", "未知", "未知"],
+            note: "連載中：目前官方僅公開範圍（半徑約1.5m／高約4m），尚未公布完整六圍等級（未知）。"
+          }
+        ]
+      }
+    ];
+
+    const grid = document.getElementById("jojoGrid");
+    const filterBtns = document.querySelectorAll(".filter-btn");
+    const searchInput = document.getElementById("searchInput");
+
+    const modalOverlay = document.getElementById("modalOverlay");
+    const modalLeft = document.getElementById("modalLeft");
+    const modalRight = document.getElementById("modalRight");
+    const modalClose = document.getElementById("modalClose");
+
+    let currentFilter = "all";
+    let customImages = {};
+    let currentModalPart = null;
+
+    const gradeScore = { A: 5, B: 4, C: 3, D: 2, E: 1 };
+    const statLabels = ["破壞力", "速度", "射程", "持續力", "精密度", "成長性"];
+
+    function buildRadarSVG(formObj) {
+      const cx = 150;
+      const cy = 135;
+      const maxR = 74;
+      const stats = formObj.stats;
+      const allUnknown = stats.every(s => !(s in gradeScore));
+
+      // 輔助函式：計算第 i 軸在半徑 r 的座標（從正上方順時針每 60 度）
+      function getPoint(i, r) {
+        const angle = -Math.PI / 2 + (i * Math.PI) / 3;
+        return {
+          x: +(cx + r * Math.cos(angle)).toFixed(2),
+          y: +(cy + r * Math.sin(angle)).toFixed(2)
+        };
+      }
+
+      // 背景五層網格 (E=1 到 A=5)
+      let gridPolygons = "";
+      for (let level = 1; level <= 5; level++) {
+        const r = (maxR * level) / 5;
+        const pts = [];
+        for (let i = 0; i < 6; i++) {
+          const p = getPoint(i, r);
+          pts.push(`${p.x},${p.y}`);
+        }
+        gridPolygons += `<polygon points="${pts.join(" ")}" fill="none" stroke="${level === 5 ? "rgba(247,201,72,0.5)" : "rgba(196,181,253,0.2)"}" stroke-width="${level === 5 ? 1.5 : 1}" />`;
+      }
+
+      // 軸線
+      let axisLines = "";
+      for (let i = 0; i < 6; i++) {
+        const p = getPoint(i, maxR);
+        axisLines += `<line x1="${cx}" y1="${cy}" x2="${p.x}" y2="${p.y}" stroke="rgba(196,181,253,0.28)" stroke-width="1" />`;
+      }
+
+      // 數值多邊形或未知虛線
+      let valueShape = "";
+      if (allUnknown) {
+        const pts = [];
+        for (let i = 0; i < 6; i++) {
+          const p = getPoint(i, maxR * 0.62);
+          pts.push(`${p.x},${p.y}`);
+        }
+        valueShape = `
+          <polygon points="${pts.join(" ")}" fill="rgba(196,181,253,0.08)" stroke="rgba(247,201,72,0.6)" stroke-width="1.8" stroke-dasharray="5,4" />
+          <rect x="${cx - 46}" y="${cy - 15}" width="92" height="30" rx="6" fill="rgba(14,8,24,0.9)" stroke="#f7c948" stroke-width="1.5" />
+          <text x="${cx}" y="${cy + 5}" text-anchor="middle" fill="#f7c948" font-size="13" font-weight="900">數值：未知</text>
+        `;
+      } else {
+        const pts = [];
+        let dots = "";
+        for (let i = 0; i < 6; i++) {
+          const val = gradeScore[stats[i]] || 0;
+          const r = (maxR * val) / 5;
+          const p = getPoint(i, r);
+          pts.push(`${p.x},${p.y}`);
+          dots += `<circle cx="${p.x}" cy="${p.y}" r="3.6" fill="#f7c948" stroke="#140b24" stroke-width="1.2" />`;
+        }
+        valueShape = `
+          <polygon points="${pts.join(" ")}" fill="rgba(255, 42, 133, 0.38)" stroke="#00e5ff" stroke-width="2.2" stroke-linejoin="round" />
+          ${dots}
+        `;
+      }
+
+      // 外圈文字標籤與等級
+      let labelsSVG = "";
+      for (let i = 0; i < 6; i++) {
+        const labelR = maxR + 25;
+        const p = getPoint(i, labelR);
+        // 微調左右兩側 X 偏移避免擠壓
+        let xPos = p.x;
+        let yPos = p.y;
+        if (i === 0) yPos -= 4;
+        if (i === 3) yPos += 6;
+        if (i === 1 || i === 2) xPos += 8;
+        if (i === 4 || i === 5) xPos -= 8;
+
+        const gradeText = stats[i];
+        const gradeColor = gradeText === "A" ? "#ff2a85" : gradeText === "未知" ? "#a78bfa" : "#f7c948";
+
+        labelsSVG += `
+          <text x="${xPos}" y="${yPos - 4}" text-anchor="middle" fill="#e9e4f5" font-size="11" font-weight="700">${statLabels[i]}</text>
+          <text x="${xPos}" y="${yPos + 11}" text-anchor="middle" fill="${gradeColor}" font-size="12" font-weight="900">[${gradeText}]</text>
+        `;
+      }
+
+      return `
+        <svg viewBox="0 0 300 270" xmlns="http://www.w3.org/2000/svg" aria-label="替身六圍圖">
+          <circle cx="${cx}" cy="${cy}" r="${maxR + 4}" fill="rgba(0, 229, 255, 0.03)" stroke="rgba(0, 229, 255, 0.2)" stroke-width="1" />
+          ${gridPolygons}
+          ${axisLines}
+          ${valueShape}
+          ${labelsSVG}
+        </svg>
+      `;
+    }
+
+    function getFilteredData() {
+      const keyword = searchInput.value.trim().toLowerCase();
+      return jojoData.filter(item => {
+        const matchUniverse = currentFilter === "all" || item.universe === currentFilter;
+        const growthText = item.growth.map(g => `${g.title} ${g.desc}`).join(" ");
+        const searchable = `${item.name} ${item.enName} ${item.partName} ${item.standName} ${item.personality} ${item.ability} ${item.standDesc} ${growthText}`.toLowerCase();
+        const matchSearch = searchable.includes(keyword);
+        return matchUniverse && matchSearch;
+      });
+    }
+
+    function renderCards() {
+      const filtered = getFilteredData();
+      grid.innerHTML = "";
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="empty-msg">找不到符合「${searchInput.value}」的 JOJO 資料，請嘗試其他關鍵字！</div>`;
+        return;
+      }
+
+      filtered.forEach(jojo => {
+        const card = document.createElement("article");
+        card.className = "card";
+        const imgSrc = customImages[jojo.part] || jojo.img;
+
+        card.innerHTML = `
+          <span class="part-ribbon">PART ${jojo.part}</span>
+          <span class="universe-tag">${jojo.universeLabel}</span>
+          <div class="img-wrapper">
+            <img src="${imgSrc}" alt="${jojo.name}" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+            <div class="img-fallback" style="display:none;">
+              <strong>Part ${jojo.part}：${jojo.name}</strong>
+              <span>尚未讀取到圖片 <code>${jojo.img}</code></span>
+              <small style="margin-top:6px; color:#f7c948;">(${jojo.uploadHint})</small>
+              <small style="margin-top:4px;">點擊右下角「上傳圖片」即可預覽</small>
+            </div>
+            <label class="upload-btn">
+              📷 上傳圖片
+              <input type="file" accept="image/*" style="display:none;" />
+            </label>
+          </div>
+          <div class="card-summary">
+            <div class="sub-title">${jojo.partName}</div>
+            <h2>${jojo.name}</h2>
+            <div class="stand-mini"><span>替身：</span>${jojo.standName}</div>
+            <div class="click-hint">
+              <span>點擊查看成長線與六圍圖</span>
+              <span>➔</span>
+            </div>
+          </div>
+        `;
+
+        card.addEventListener("click", () => openModal(jojo.part));
+
+        const uploadLabel = card.querySelector(".upload-btn");
+        uploadLabel.addEventListener("click", (e) => e.stopPropagation());
+
+        const fileInput = card.querySelector('input[type="file"]');
+        fileInput.addEventListener("change", (e) => {
+          const file = e.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = (event) => {
+            customImages[jojo.part] = event.target.result;
+            renderCards();
+            if (currentModalPart === jojo.part) {
+              openModal(jojo.part);
+            }
+          };
+          reader.readAsDataURL(file);
+        });
+
+        grid.appendChild(card);
+      });
+    }
+
+    function openModal(partNumber, formIndex = 0) {
+      const jojo = jojoData.find(j => j.part === partNumber);
+      if (!jojo) return;
+
+      currentModalPart = partNumber;
+      const imgSrc = customImages[jojo.part] || jojo.img;
+      const activeForm = jojo.standForms[formIndex] || jojo.standForms[0];
+
+      const tabsHtml = jojo.standForms.length > 1
+        ? `<div class="form-tabs">
+            ${jojo.standForms.map((f, idx) => `
+              <button class="form-tab ${idx === formIndex ? "active" : ""}" data-form-idx="${idx}">${f.label}</button>
+            `).join("")}
+           </div>`
+        : "";
+
+      modalLeft.innerHTML = `
+        <div class="modal-portrait">
+          <img src="${imgSrc}" alt="${jojo.name}" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+          <div class="img-fallback" style="display:none; flex:1;">
+            <strong>Part ${jojo.part}：${jojo.name}</strong>
+            <span>尚未載入圖片 (${jojo.uploadHint})</span>
+          </div>
+        </div>
+        <div class="radar-section">
+          <div class="radar-title">★ 替身能力六圍圖</div>
+          ${tabsHtml}
+          <div class="radar-svg-wrap" id="radarContainer">
+            ${buildRadarSVG(activeForm)}
+          </div>
+          <div class="radar-note" id="radarNote">${activeForm.note}</div>
+        </div>
+      `;
+
+      // 綁定多型態六圍圖切換事件
+      if (jojo.standForms.length > 1) {
+        modalLeft.querySelectorAll(".form-tab").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const idx = Number(btn.dataset.formIdx);
+            modalLeft.querySelectorAll(".form-tab").forEach(b => b.classList.remove("active"));
+            btn.classList.add("active");
+            const chosenForm = jojo.standForms[idx];
+            document.getElementById("radarContainer").innerHTML = buildRadarSVG(chosenForm);
+            document.getElementById("radarNote").textContent = chosenForm.note;
+          });
+        });
+      }
+
+      const growthHtml = jojo.growth.map((step, idx) => `
+        <div class="growth-step">
+          <span class="step-num">階段 ${idx + 1}</span>
+          <div class="step-title">${step.title}</div>
+          <div class="step-desc">${step.desc}</div>
+        </div>
+      `).join("");
+
+      modalRight.innerHTML = `
+        <div class="modal-badges">
+          <span class="badge-part">PART ${jojo.part} ・ ${jojo.partName}</span>
+          <span class="badge-universe">${jojo.universeLabel}</span>
+        </div>
+        <div class="modal-title">
+          <h2>${jojo.name}</h2>
+          <div class="en-name">${jojo.enName}</div>
+        </div>
+        <div class="quote">${jojo.quote}</div>
+
+        <div class="info-block">
+          <h3>🎭 角色個性</h3>
+          <p>${jojo.personality}</p>
+        </div>
+
+        <div class="growth-box">
+          <h3>📈 成長線（簡約版）</h3>
+          <div class="growth-steps">
+            ${growthHtml}
+          </div>
+        </div>
+
+        <div class="info-block">
+          <h3>⚡ 個人能力</h3>
+          <p>${jojo.ability}</p>
+        </div>
+
+        <div class="stand-box">
+          <h3>★ 替身與替身能力</h3>
+          <span class="stand-name">${jojo.standName}</span>
+          <p>${jojo.standDesc}</p>
+        </div>
+
+        <div class="modal-nav">
+          <button class="nav-btn" id="prevJojo" ${partNumber <= 1 ? "disabled" : ""}>← 上一代 (Part ${partNumber - 1})</button>
+          <button class="nav-btn" id="nextJojo" ${partNumber >= 9 ? "disabled" : ""}>下一代 (Part ${partNumber + 1}) →</button>
+        </div>
+      `;
+
+      const prevBtn = document.getElementById("prevJojo");
+      const nextBtn = document.getElementById("nextJojo");
+      if (partNumber > 1) prevBtn.addEventListener("click", () => openModal(partNumber - 1));
+      if (partNumber < 9) nextBtn.addEventListener("click", () => openModal(partNumber + 1));
+
+      modalOverlay.classList.add("open");
+      document.body.classList.add("modal-open");
+    }
+
+    function closeModal() {
+      modalOverlay.classList.remove("open");
+      document.body.classList.remove("modal-open");
+      currentModalPart = null;
+    }
+
+    modalClose.addEventListener("click", closeModal);
+    modalOverlay.addEventListener("click", (e) => {
+      if (e.target === modalOverlay) closeModal();
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (!modalOverlay.classList.contains("open")) return;
+      if (e.key === "Escape") closeModal();
+      if (e.key === "ArrowLeft" && currentModalPart > 1) openModal(currentModalPart - 1);
+      if (e.key === "ArrowRight" && currentModalPart < 9) openModal(currentModalPart + 1);
+    });
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        filterBtns.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentFilter = btn.dataset.filter;
+        renderCards();
+      });
+    });
+
+    searchInput.addEventListener("input", renderCards);
+
+    renderCards();
+  </script>
+</body>
+</html>
