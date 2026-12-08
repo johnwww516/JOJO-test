@@ -26,46 +26,222 @@
     body {
       font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
       background-color: var(--bg-dark);
-      background-image:
-        radial-gradient(circle at 15% 20%, rgba(255, 42, 133, 0.14), transparent 35%),
-        radial-gradient(circle at 85% 75%, rgba(0, 229, 255, 0.12), transparent 35%),
-        repeating-linear-gradient(
-          -45deg,
-          rgba(255, 255, 255, 0.015) 0px,
-          rgba(255, 255, 255, 0.015) 2px,
-          transparent 2px,
-          transparent 14px
-        );
       color: var(--text-main);
       line-height: 1.65;
       min-height: 100vh;
+      position: relative;
+      overflow-x: hidden;
     }
 
     body.modal-open {
       overflow: hidden;
     }
 
+    /* =========================================
+       JOJO 多層次動態背景系統
+       ========================================= */
+    .jojo-bg-scene {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 12% 18%, rgba(255, 42, 133, 0.28), transparent 42%),
+        radial-gradient(circle at 88% 78%, rgba(0, 229, 255, 0.22), transparent 44%),
+        radial-gradient(circle at 52% 45%, rgba(157, 78, 221, 0.22), transparent 58%),
+        linear-gradient(135deg, #160929 0%, #0e0818 52%, #180724 100%);
+      animation: bgAuraShift 12s ease-in-out infinite alternate;
+    }
+
+    @keyframes bgAuraShift {
+      0% { filter: hue-rotate(0deg) saturate(1.05); }
+      100% { filter: hue-rotate(16deg) saturate(1.25); }
+    }
+
+    /* 1. 漫畫半調網點 + 摩登幾何紋理 */
+    .jojo-halftone {
+      position: absolute;
+      inset: 0;
+      opacity: 0.34;
+      background-image:
+        radial-gradient(rgba(247, 201, 72, 0.42) 1.3px, transparent 1.3px),
+        repeating-linear-gradient(
+          -45deg,
+          rgba(255, 42, 133, 0.05) 0px,
+          rgba(255, 42, 133, 0.05) 2px,
+          transparent 2px,
+          transparent 18px
+        ),
+        repeating-linear-gradient(
+          45deg,
+          rgba(0, 229, 255, 0.035) 0px,
+          rgba(0, 229, 255, 0.035) 2px,
+          transparent 2px,
+          transparent 18px
+        );
+      background-size: 20px 20px, 100% 100%, 100% 100%;
+    }
+
+    /* 2. 漫畫集中線（中央柔和留白，邊緣爆發張力） */
+    .jojo-speedlines {
+      position: absolute;
+      inset: -30%;
+      opacity: 0.24;
+      background: repeating-conic-gradient(
+        from 0deg,
+        rgba(247, 201, 72, 0.32) 0deg 0.7deg,
+        transparent 0.7deg 6.5deg,
+        rgba(255, 42, 133, 0.26) 6.5deg 7.1deg,
+        transparent 7.1deg 14deg
+      );
+      -webkit-mask-image: radial-gradient(circle, transparent 22%, rgba(0, 0, 0, 0.85) 75%);
+      mask-image: radial-gradient(circle, transparent 22%, rgba(0, 0, 0, 0.85) 75%);
+      animation: speedRotate 60s linear infinite;
+    }
+
+    @keyframes speedRotate {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    /* 3. 喬斯達星形胎記鋪磚飄移 */
+    .jojo-star-pattern {
+      position: absolute;
+      inset: -140px;
+      opacity: 0.1;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140'%3E%3Cpolygon points='70,22 81,53 114,55 88,75 97,108 70,89 43,108 52,75 26,55 59,53' fill='none' stroke='%23f7c948' stroke-width='2.2'/%3E%3Ccircle cx='70' cy='70' r='3' fill='%23ff2a85'/%3E%3C/svg%3E");
+      background-size: 140px 140px;
+      animation: starDrift 38s linear infinite;
+    }
+
+    @keyframes starDrift {
+      from { transform: translate3d(0, 0, 0); }
+      to { transform: translate3d(140px, 140px, 0); }
+    }
+
+    /* 4. 黃金長方形 / 迴轉 (Spin) 與大型星形裝飾圖騰 */
+    .jojo-motif {
+      position: absolute;
+      opacity: 0.13;
+      filter: drop-shadow(0 0 14px rgba(247, 201, 72, 0.35));
+    }
+
+    .jojo-motif.spin-left {
+      width: 340px;
+      height: 340px;
+      top: 22%;
+      left: -95px;
+      animation: motifSpin 50s linear infinite;
+    }
+
+    .jojo-motif.star-right {
+      width: 300px;
+      height: 300px;
+      bottom: 8%;
+      right: -80px;
+      animation: motifFloat 14s ease-in-out infinite alternate;
+    }
+
+    @keyframes motifSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes motifFloat {
+      0% { transform: translateY(0) rotate(-8deg) scale(1); }
+      100% { transform: translateY(-28px) rotate(12deg) scale(1.06); }
+    }
+
+    /* 5. 背景動態「ゴゴゴゴ」擬聲詞層 */
+    .jojo-menacing-bg {
+      position: absolute;
+      inset: 0;
+    }
+
+    .bg-kana {
+      position: absolute;
+      font-family: "Impact", "Arial Black", "Noto Sans TC", sans-serif;
+      font-weight: 900;
+      color: rgba(255, 42, 133, 0.55);
+      -webkit-text-stroke: 1.5px #12041f;
+      text-shadow:
+        3px 3px 0 rgba(247, 201, 72, 0.65),
+        -2px -2px 0 rgba(0, 229, 255, 0.45),
+        0 0 16px rgba(255, 42, 133, 0.45);
+      opacity: 0;
+      user-select: none;
+      animation:
+        kanaFloat var(--dur, 8s) linear infinite,
+        kanaRumble 0.2s steps(2) infinite;
+    }
+
+    @keyframes kanaFloat {
+      0% {
+        transform: translateY(35px) scale(0.85) rotate(var(--rot, -12deg));
+        opacity: 0;
+      }
+      15% { opacity: 0.48; }
+      85% { opacity: 0.48; }
+      100% {
+        transform: translateY(-130px) scale(1.08) rotate(var(--rot, -12deg));
+        opacity: 0;
+      }
+    }
+
+    @keyframes kanaRumble {
+      0% { margin-left: 0; margin-top: 0; }
+      25% { margin-left: 2px; margin-top: -1.5px; }
+      50% { margin-left: -2px; margin-top: 1px; }
+      75% { margin-left: 1px; margin-top: 2px; }
+      100% { margin-left: -1px; margin-top: -1px; }
+    }
+
+    /* 確保主內容在背景之上 */
+    header, .controls, .grid, footer {
+      position: relative;
+      z-index: 1;
+    }
+
     /* Header */
     header {
       text-align: center;
-      padding: 3rem 1.5rem 2rem;
+      padding: 3.2rem 1.5rem 2.2rem;
       border-bottom: 3px solid var(--accent-gold);
-      background: linear-gradient(180deg, rgba(44, 15, 74, 0.92) 0%, rgba(14, 8, 24, 0.96) 100%);
-      position: relative;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.55);
+      background:
+        repeating-linear-gradient(
+          -25deg,
+          rgba(255, 42, 133, 0.06) 0px,
+          rgba(255, 42, 133, 0.06) 4px,
+          transparent 4px,
+          transparent 24px
+        ),
+        linear-gradient(180deg, rgba(56, 16, 94, 0.9) 0%, rgba(14, 8, 24, 0.86) 100%);
+      backdrop-filter: blur(6px);
       overflow: hidden;
     }
 
     .menacing {
       position: absolute;
       font-weight: 900;
-      color: rgba(255, 42, 133, 0.18);
-      font-size: 3.5rem;
+      color: rgba(255, 42, 133, 0.28);
+      -webkit-text-stroke: 1px rgba(247, 201, 72, 0.35);
+      text-shadow: 3px 3px 0 rgba(0, 229, 255, 0.18);
+      font-size: 3.6rem;
       user-select: none;
       pointer-events: none;
       letter-spacing: 0.2rem;
+      animation: headerRumble 0.25s steps(2) infinite;
     }
-    .menacing.left { top: 12px; left: 5%; transform: rotate(-12deg); }
+    .menacing.left { top: 14px; left: 5%; transform: rotate(-12deg); }
     .menacing.right { bottom: 10px; right: 5%; transform: rotate(10deg); }
+
+    @keyframes headerRumble {
+      0% { margin-left: 0; margin-top: 0; }
+      50% { margin-left: 2px; margin-top: -2px; }
+      100% { margin-left: -2px; margin-top: 1px; }
+    }
 
     .star-badge {
       display: inline-block;
@@ -73,13 +249,14 @@
       font-size: 1.15rem;
       letter-spacing: 0.3rem;
       margin-bottom: 0.5rem;
+      text-shadow: 0 0 12px rgba(247, 201, 72, 0.6);
     }
 
     header h1 {
       font-size: clamp(1.9rem, 4vw, 3rem);
       font-weight: 900;
       letter-spacing: 2px;
-      text-shadow: 3px 3px 0px var(--accent-pink), 6px 6px 0px rgba(0, 0, 0, 0.6);
+      text-shadow: 3px 3px 0px var(--accent-pink), 6px 6px 0px rgba(0, 0, 0, 0.7);
       margin-bottom: 0.7rem;
     }
 
@@ -109,7 +286,7 @@
     }
 
     .filter-btn {
-      background: var(--bg-card);
+      background: rgba(26, 16, 43, 0.9);
       color: var(--text-main);
       border: 2px solid var(--accent-purple);
       padding: 0.5rem 1.1rem;
@@ -118,6 +295,7 @@
       font-weight: 700;
       font-size: 0.92rem;
       transition: all 0.2s ease;
+      box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.5);
     }
 
     .filter-btn:hover,
@@ -126,27 +304,29 @@
       border-color: var(--accent-gold);
       color: #fff;
       transform: translateY(-2px);
-      box-shadow: 0 4px 12px rgba(255, 42, 133, 0.4);
+      box-shadow: 4px 4px 0 var(--accent-gold), 0 4px 14px rgba(255, 42, 133, 0.45);
     }
 
     .search-box {
       padding: 0.55rem 1rem;
       border-radius: 6px;
       border: 2px solid var(--accent-purple);
-      background: var(--bg-card);
+      background: rgba(26, 16, 43, 0.92);
       color: var(--text-main);
       font-size: 0.95rem;
       min-width: 240px;
       outline: none;
+      box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.45);
     }
     .search-box:focus {
       border-color: var(--accent-cyan);
+      box-shadow: 0 0 12px rgba(0, 229, 255, 0.35);
     }
 
     /* Cards Grid */
     .grid {
       max-width: 1240px;
-      margin: 1.5rem auto 4rem;
+      margin: 1.5rem auto 4.5rem;
       padding: 0 1.2rem;
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
@@ -154,8 +334,9 @@
     }
 
     .card {
-      background: linear-gradient(145deg, #1f1235 0%, #140b24 100%);
-      border: 2px solid rgba(157, 78, 221, 0.45);
+      background: linear-gradient(145deg, rgba(31, 18, 53, 0.94) 0%, rgba(16, 9, 30, 0.96) 100%);
+      backdrop-filter: blur(6px);
+      border: 2px solid rgba(157, 78, 221, 0.55);
       border-radius: 14px;
       overflow: hidden;
       display: flex;
@@ -163,12 +344,13 @@
       cursor: pointer;
       transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
       position: relative;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.55);
     }
 
     .card:hover {
       transform: translateY(-8px);
       border-color: var(--accent-gold);
-      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.65), 0 0 20px var(--border-glow);
+      box-shadow: 6px 6px 0 var(--accent-pink), 0 16px 32px rgba(0, 0, 0, 0.72), 0 0 22px var(--border-glow);
     }
 
     .part-ribbon {
@@ -190,7 +372,7 @@
       top: 14px;
       right: 14px;
       z-index: 3;
-      background: rgba(14, 8, 24, 0.85);
+      background: rgba(14, 8, 24, 0.88);
       border: 1px solid var(--accent-cyan);
       color: var(--accent-cyan);
       font-size: 0.75rem;
@@ -305,6 +487,46 @@
 
     .card:hover .click-hint {
       color: var(--accent-gold);
+    }
+
+    /* To Be Continued 右下角經典標籤 */
+    .tbc-badge {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(135deg, #2b180b 0%, #140b24 100%);
+      border: 2px solid var(--accent-gold);
+      color: var(--accent-gold);
+      padding: 0.42rem 0.85rem 0.42rem 0.95rem;
+      border-radius: 4px;
+      font-family: "Georgia", "Times New Roman", serif;
+      font-style: italic;
+      font-weight: 900;
+      font-size: 0.88rem;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      box-shadow: 4px 4px 0 var(--accent-pink), 0 6px 18px rgba(0, 0, 0, 0.6);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .tbc-badge:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 6px 6px 0 var(--accent-cyan), 0 10px 24px rgba(0, 0, 0, 0.75);
+    }
+
+    .tbc-arrow {
+      display: inline-block;
+      font-style: normal;
+      font-family: sans-serif;
+      color: #fff;
+      background: var(--accent-pink);
+      padding: 0 6px;
+      border-radius: 2px;
+      font-size: 0.8rem;
     }
 
     /* Modal Styles */
@@ -646,10 +868,11 @@
     footer {
       text-align: center;
       padding: 1.8rem 1rem;
-      border-top: 1px solid rgba(157, 78, 221, 0.35);
+      border-top: 2px solid rgba(247, 201, 72, 0.35);
       color: var(--text-muted);
       font-size: 0.88rem;
-      background: #0a0512;
+      background: rgba(10, 5, 18, 0.9);
+      backdrop-filter: blur(6px);
     }
 
     .empty-msg {
@@ -677,10 +900,47 @@
       .growth-steps {
         grid-template-columns: 1fr;
       }
+      .jojo-motif {
+        opacity: 0.08;
+      }
+      .tbc-badge {
+        right: 10px;
+        bottom: 10px;
+        font-size: 0.76rem;
+        padding: 0.32rem 0.6rem;
+      }
     }
   </style>
 </head>
 <body>
+
+  <!-- JOJO 多層次動態背景 -->
+  <div class="jojo-bg-scene" aria-hidden="true">
+    <div class="jojo-halftone"></div>
+    <div class="jojo-speedlines"></div>
+    <div class="jojo-star-pattern"></div>
+
+    <!-- 黃金長方形 / 迴轉 (Spin) 圖騰 -->
+    <svg class="jojo-motif spin-left" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="100" cy="100" r="92" fill="none" stroke="#f7c948" stroke-width="2" stroke-dasharray="8 6"/>
+      <rect x="28" y="55" width="144" height="90" fill="none" stroke="#00e5ff" stroke-width="2"/>
+      <path d="M172,145 A90,90 0 0,1 82,55 A55,55 0 0,1 137,110 A34,34 0 0,1 103,76 A21,21 0 0,1 124,97"
+            fill="none" stroke="#ff2a85" stroke-width="3" stroke-linecap="round"/>
+      <polygon points="100,20 109,46 136,46 114,62 122,88 100,72 78,88 86,62 64,46 91,46"
+               fill="none" stroke="#f7c948" stroke-width="1.8"/>
+    </svg>
+
+    <!-- 喬斯達血脈星形徽章 -->
+    <svg class="jojo-motif star-right" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+      <polygon points="100,12 124,72 188,75 138,115 154,178 100,142 46,178 62,115 12,75 76,72"
+               fill="none" stroke="#ff2a85" stroke-width="3"/>
+      <polygon points="100,34 118,78 165,80 128,109 140,154 100,128 60,154 72,109 35,80 82,78"
+               fill="none" stroke="#f7c948" stroke-width="2" stroke-dasharray="6 4"/>
+      <circle cx="100" cy="100" r="14" fill="none" stroke="#00e5ff" stroke-width="2"/>
+    </svg>
+
+    <div class="jojo-menacing-bg" id="jojoMenacingBg"></div>
+  </div>
 
   <header>
     <div class="menacing left">ゴゴゴゴ</div>
@@ -700,6 +960,12 @@
   </section>
 
   <main class="grid" id="jojoGrid"></main>
+
+  <!-- To Be Continued 返回頂部彩蛋按鈕 -->
+  <button class="tbc-badge" id="tbcTopBtn" title="回到頂部">
+    <span>To Be Continued</span>
+    <span class="tbc-arrow">◀ TOP</span>
+  </button>
 
   <!-- 角色詳細資訊彈窗 -->
   <div class="modal-overlay" id="modalOverlay">
@@ -1344,6 +1610,43 @@
     searchInput.addEventListener("input", renderCards);
 
     renderCards();
+
+    /* ===== JOJO 背景「ゴゴゴゴ」粒子生成 + To Be Continued 回頂部 ===== */
+    (function initJojoBackdrop() {
+      const bgLayer = document.getElementById("jojoMenacingBg");
+      if (bgLayer) {
+        const katakana = ["ゴ", "ゴ", "ゴ", "ド", "ド", "バ", "ズ"];
+        const total = 18;
+
+        for (let i = 0; i < total; i++) {
+          const span = document.createElement("span");
+          span.className = "bg-kana";
+          span.textContent = katakana[i % katakana.length];
+
+          // 分佈在左右兩側及縫隙間，減少對卡片中間的干擾
+          const onLeft = i % 2 === 0;
+          const xPos = onLeft
+            ? Math.random() * 24 + 1
+            : Math.random() * 24 + 73;
+
+          span.style.left = xPos + "vw";
+          span.style.top = (Math.random() * 88 + 6) + "vh";
+          span.style.fontSize = (Math.random() * 32 + 28) + "px";
+          span.style.setProperty("--rot", (Math.random() * 28 - 14) + "deg");
+          span.style.setProperty("--dur", (Math.random() * 5 + 6) + "s");
+          span.style.animationDelay = (-Math.random() * 9) + "s";
+
+          bgLayer.appendChild(span);
+        }
+      }
+
+      const tbcBtn = document.getElementById("tbcTopBtn");
+      if (tbcBtn) {
+        tbcBtn.addEventListener("click", () => {
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+      }
+    })();
   </script>
 </body>
 </html>
